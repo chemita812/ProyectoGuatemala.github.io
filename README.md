@@ -1,3 +1,7 @@
 # ProyectoGuatemala
-Repositorio proyecto Guatemala AKA Proyecto Araña , manito dime klk ando con la ganga activau , dame un call y te recojo en mi fiat 500 bbsita
-Pascuallllllll tu goooooooolllllllllllllllllllllllllllll dime cosas. la cabrrrrrrrrrrrrrrrrrrrrrrrrrrrrrraaaaaaaaaaaaa
+
+
+<img width="236" height="213" alt="imagen" src="https://github.com/user-attachments/assets/4d1abf03-b19d-4c08-ae84-fbdcb10f52fc" />
+<img width="533" height="360" alt="imagen" src="https://github.com/user-attachments/assets/c88048af-a5d0-4723-a097-a4d0e2eb1a99" />
+abalos mola
+
