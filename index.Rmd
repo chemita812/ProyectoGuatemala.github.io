@@ -220,12 +220,12 @@ masa_by_condition
 ```
 
 **Masa inicial (masa by condition):** Se obtiene un estadístico con
-**p-valor=0.0098** .Al ser menor que el nivel de significación (0.05),
+**p-valor=0.0098** .Al ser menor que el nivel de significación (**0.05**),
 se rechaza la hipótesis nula (H0) y se acepta la hipótesis alternativa
 (H1) por lo que existe una diferencia estadísticamente significativa en
 la masa inicial media entre ambos tratamientos.
 
-```{r grafica masa}
+```{r grafica masa, fig.cap = "**Figura 5.1.1** Comparación de la masa inicial de los machos (mg) según el tratamiento alimenticio (Bajo alimento vs. Bien alimentado)."}
 
 spider_pr %>% 
   ggplot(aes(x = tratamiento_etiqueta, y = masa_inicial, color = tratamiento_etiqueta)) + 
@@ -234,6 +234,8 @@ spider_pr %>%
   labs(x = "", y = "masa inicial del macho (mg)") +
   theme(legend.position = "none")
 ```
+\
+\
 
 Con el fin de evaluar en qué medida el peso corporal depende de las
 dimensiones morfológicas de cada individuo, se ajustó un modelo de
@@ -242,7 +244,7 @@ regresión lineal simple (lm) tomando la masa corporal inicial del macho
 (cefalotorax) como predictor numérico continuo, cuantificando así la
 relación alométrica entre el tamaño estructural y la masa del ejemplar.
 
-```{r variablenumerica_masa}
+```{r variablenumerica_masa, fig.cap = "**Figura 5.1.2** Regresión lineal simple comparando la masa inicial simple con el cefalotoráx."}
 spider_pr %>% 
   ggplot(aes(x = cefalotorax, y = masa_inicial)) + 
   geom_jitter() + 
@@ -256,13 +258,15 @@ summary(masa_by_cef_model)
 coef(masa_by_cef_model)
 broom::tidy(masa_by_cef_model)
 ```
+\
+\
 
 El modelo de regresión lineal demuestra una relación positiva y
 altamente significativa entre la anchura del cefalotórax y la masa
 corporal inicial del macho (F1,32=98.15, p=2.8510-11). En concreto, por
 cada milímetro adicional de anchura del cefalotórax, la masa del macho
-aumenta en promedio 54.55mg. El coeficiente de determinación (R2=0.7541)
-indica que el tamaño estructural explica por sí solo el 75.41% de la
+aumenta en promedio **54.55mg**. El coeficiente de determinación (**R2=0.7541**)
+indica que el tamaño estructural explica por sí solo el **75.41%** de la
 variación total en el peso de los individuos.
 
 ## **Peso de la seda**
@@ -281,14 +285,14 @@ seda_by_condition <- t.test(seda ~ condition)
 print(seda_by_condition)
 ```
 
-Peso de la seda (seda by condition):Se obtiene un p-valor=0.0085 .
+Peso de la seda (seda by condition):Se obtiene un p-valor=**0.0085** .
 Igualmente se rechaza la hipótesis nula (para el contraste análogo sobre
 la seda), demostrando que la dieta influye significativamente en la
 producción de seda: el grupo Bien alimentado produce más del doble de
-seda de media (0.1187) en comparación con el grupo Bajo alimento
-(0.0453).
+seda de media (**0.1187**) en comparación con el grupo Bajo alimento
+(**0.0453**).
 
-```{r message=TRUE, paged.print=TRUE}
+```{r message=TRUE, paged.print=TRUE,fig.cap = "**Figura 5.2.1** Comparación del peso de la seda de los machos (mg) según el tratamiento alimenticio (Bajo alimento vs. Bien alimentado)."}
 spider_pr %>% 
   ggplot(aes(x = tratamiento_etiqueta, y = peso_seda, col = tratamiento_etiqueta)) + 
   geom_boxplot(show.legend = FALSE, outliers.shape = NA) + 
@@ -296,7 +300,8 @@ spider_pr %>%
   labs(x = "", y = "peso de la seda (mg)") +
   theme(legend.position = "none")
 ```
-
+\
+\
 Además del efecto del régimen alimenticio, se evaluó si la condición
 física individual del macho influye directamente en su inversión en el
 regalo nupcial. Para ello, se ajustó un modelo de regresión lineal
@@ -305,7 +310,7 @@ respuesta y la masa corporal inicial del macho (masa_inicial) como
 variable explicativa continua, con el objetivo de determinar si los
 machos más pesados producen una mayor cantidad de seda.
 
-```{r seda_variablenumerica}
+```{r seda_variablenumerica,fig.cap = "**Figura 5.2.2** Regresión lineal simple comparando el peso de la seda  con la masa inicial."}
 spider_pr %>% 
   ggplot(aes(x = masa_inicial, y = peso_seda)) + 
   geom_jitter() + 
@@ -319,6 +324,8 @@ summary(seda_by_masa_model)
 coef(seda_by_masa_model)
 broom::tidy(seda_by_masa_model)
 ```
+\
+\
 
 El modelo de regresión lineal confirma una relación positiva y
 estadísticamente significativa entre la masa corporal del macho y el
@@ -326,7 +333,7 @@ peso de la seda depositada **(F1,28=8.24, p=0.0077)**. Concretamente,
 por cada miligramo adicional de masa inicial, el macho incrementa en
 promedio **0.00157mg** la cantidad de seda utilizada para envolver la
 presa. El coeficiente de determinación **(R2=0.2275)** indica que la
-masa corporal explica por sí sola el 22.75% de la variabilidad observada
+masa corporal explica por sí sola el **22.75%** de la variabilidad observada
 en el peso de la seda, respaldando que la síntesis de seda está limitada
 por las reservas energéticas del individuo.
 
@@ -499,6 +506,16 @@ costa de mayor complejidad, el primer modelo tuvo el menor AIC (mejor
 balance ajuste-complejidad), pero hay que tomar su capacidad predictiva
 con pinzas porque se evaluó con los mismos datos con los que se ajustó.
 
+
+# **Citas.Paquetes usados **
+
+```{r sessionInfo, echo=FALSE}
+session <- sessionInfo()
+print(session)
+```
+\
+
 # **Bibliografía**
 
 [@ghislandi2017]
+
